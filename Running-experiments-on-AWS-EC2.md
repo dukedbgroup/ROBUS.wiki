@@ -5,8 +5,10 @@
 2. Follow the instructions in the `README` at the project home to set up EC2 packages.
 
 3. Update `${HADOOP_EC2_HOME}/local_ec2_settings.sh`. Among other configurations, make the following changes:
-  `FRAMEWORK_TYPE="ROBUS"`
-  `AMI_IMAGE_64="ami-ec2b0484"`
+  ```bash
+FRAMEWORK_TYPE="ROBUS"
+AMI_IMAGE_64="ami-ec2b0484"
+  ```
 
 4. Launch a cluster with 1 master and N slaves using `${HADOOP_EC2_HOME}/hadoop-ec2 launch-cluster test-hadoop-cluster N`
 
@@ -16,26 +18,28 @@
 
 1. Run `./start_hadoop_on_slaves.sh`
 
-2. `cp SLAVE_NAMES.txt $HADOOP_HOME/conf/slaves`
-
-   `cp SLAVE_NAMES.txt $SPARK_HOME/conf/slaves`
+2. Copy slave names.
+   ```bash
+   cp SLAVE_NAMES.txt $HADOOP_HOME/conf/slaves
+   cp SLAVE_NAMES.txt $SPARK_HOME/conf/slaves
+   ```
 
 3. Make sure Hadoop and Spark are running. Restart both just to be sure. Hadoop webUI should be running on port 50030 while Spark should be showing at port 8080.
 
 4. Set up Hive warehouse directories.
 
-  `$ $HADOOP_HOME/bin/hadoop fs -mkdir       /tmp`
-
-  `$ $HADOOP_HOME/bin/hadoop fs -mkdir       /user/hive/warehouse`
-
-  `$ $HADOOP_HOME/bin/hadoop fs -chmod g+w   /tmp`
-
-  `$ $HADOOP_HOME/bin/hadoop fs -chmod g+w   /user/hive/warehouse`
+  ```bash
+  $ $HADOOP_HOME/bin/hadoop fs -mkdir       /tmp
+  $ $HADOOP_HOME/bin/hadoop fs -mkdir       /user/hive/warehouse
+  $ $HADOOP_HOME/bin/hadoop fs -chmod g+w   /tmp
+  $ $HADOOP_HOME/bin/hadoop fs -chmod g+w   /user/hive/warehouse
+  ```
 
 ## Getting the data
 
 1. Set up your AWS credentials in Hadoop configuration `/conf/core-site.xml`
 
+  ```xml
 <property>
   <name>fs.s3.awsAccessKeyId</name>
   <value>your id</value>
@@ -44,6 +48,30 @@
   <name>fs.s3.awsSecretAccessKey</name>
   <value>your key</value>
 </property>
+  ```
+2. Copy data to HDFS by running the following script.
 
+  ```bash
+#!/usr/bin/env bash
+
+#Following should be obtained from core-site.xml in Hadoop conf
+FSDEFAULTNAME="hdfs://<hostname>:<port>"
+
+for i in `seq 1 30`;
+do
+   hadoop distcp s3://robusdata/d$i $FSDEFAULTNAME/cacheplanner/d$i
+done
+  ```
 
 ## Configuring and running ROBUS
+
+1. Please check the configurations in `conf` directory under `/thoth/ROBUS`. You may tune queues, data access distributions, query arrival rates, batch size, workload time, algorithm used, and so on.
+
+2. `run` program takes no argument and simply sets up multi-tenant Spark cluster as per the configuration and runs the workload specified.
+
+3. In order to repeat the experiments we carried out, please check the scripts `rundataaccess.sh`, `runarrivalrate.sh`, `runtenants.sh`, and `runbatchtime.sh`. They come with pre-configured setups and a set of workloads to evaluate the setups.
+
+4. The results are stored in three files, paths for which are specified in `/conf/config.sh`. They are:
+  + `log`: Spark log
+  + `metrics`: Metrics we collect over a workload including throughput, fairness index, average cache utilization, etc.
+  + `runtimes`: csv file showing each executed query and its runtime.
