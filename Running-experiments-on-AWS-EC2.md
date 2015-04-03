@@ -16,8 +16,34 @@
 
 1. Run `./start_hadoop_on_slaves.sh`
 
-2. 
+2. `cp SLAVE_NAMES.txt $HADOOP_HOME/conf/slaves`
+
+   `cp SLAVE_NAMES.txt $SPARK_HOME/conf/slaves`
+
+3. Make sure Hadoop and Spark are running. Restart both just to be sure. Hadoop webUI should be running on port 50030 while Spark should be showing at port 8080.
+
+4. Set up Hive warehouse directories.
+
+  `$ $HADOOP_HOME/bin/hadoop fs -mkdir       /tmp`
+
+  `$ $HADOOP_HOME/bin/hadoop fs -mkdir       /user/hive/warehouse`
+
+  `$ $HADOOP_HOME/bin/hadoop fs -chmod g+w   /tmp`
+
+  `$ $HADOOP_HOME/bin/hadoop fs -chmod g+w   /user/hive/warehouse`
 
 ## Getting the data
+
+1. Set up your AWS credentials in Hadoop configuration `/conf/core-site.xml`
+
+<property>
+  <name>fs.s3.awsAccessKeyId</name>
+  <value>your id</value>
+</property>
+<property>
+  <name>fs.s3.awsSecretAccessKey</name>
+  <value>your key</value>
+</property>
+
 
 ## Configuring and running ROBUS
