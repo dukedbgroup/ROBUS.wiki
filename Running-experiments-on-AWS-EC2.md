@@ -7,7 +7,7 @@
 3. Update `${HADOOP_EC2_HOME}/local_ec2_settings.sh`. Among other configurations, make the following changes:
   ```bash
 FRAMEWORK_TYPE="ROBUS"
-AMI_IMAGE_64="ami-ec2b0484"
+AMI_IMAGE_64="ami-e252628a"
   ```
 
 4. Launch a cluster with 1 master and N slaves using `${HADOOP_EC2_HOME}/hadoop-ec2 launch-cluster test-hadoop-cluster N`
@@ -35,9 +35,11 @@ AMI_IMAGE_64="ami-ec2b0484"
   $ $HADOOP_HOME/bin/hadoop fs -chmod g+w   /user/hive/warehouse
   ```
 
-## Getting the data
+## Getting the data (Optional)
 
-1. Set up your AWS credentials in Hadoop configuration `/conf/core-site.xml`
+You could use ROBUS on any data stored in HDFS provided you configure `conf/datasets.xml` and `conf/zipfranks*.xml` files appropriately. To use the data we used instead, please follow the following two steps.
+
+1. Set up your AWS credentials in Hadoop configuration `$HADOOP_HOME/conf/core-site.xml`
 
   ```xml
 <property>
@@ -57,6 +59,7 @@ AMI_IMAGE_64="ami-ec2b0484"
 #Following should be obtained from core-site.xml in Hadoop conf
 FSDEFAULTNAME="hdfs://<hostname>:<port>"
 
+hadoop fs -mkdir /cacheplanner
 for i in `seq 1 30`;
 do
    hadoop distcp s3://robusdata/d$i $FSDEFAULTNAME/cacheplanner/d$i
