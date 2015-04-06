@@ -66,15 +66,22 @@ do
 done
   ```
 
+3. Please change all file paths in file `/thoth/ROBUS/conf/dataset.xml` to point to your HDFS connection string.
+
 ## Configuring and running ROBUS
 
-1. Please check the configurations in `conf` directory under `/thoth/ROBUS`. You may tune queues, data access distributions, query arrival rates, batch size, workload time, algorithm used, and so on.
+1. Please check the configurations in `conf` directory under `/thoth/ROBUS`. Please set `$MASTER` environment variable in `cache-env.sh` to Spark connection string. Using other configuration files, you may tune queues, data access distributions, query arrival rates, batch size, workload time, algorithm used, and so on.
 
-2. `run` program takes no argument and simply sets up multi-tenant Spark cluster as per the configuration and runs the workload specified.
+2. Copy hive configuration
+  ```
+cp $HIVE_HOME/conf/hive-site.xml /thoth/ROBUS/conf/
+  ```
 
-3. In order to repeat the experiments we carried out, please check the scripts `rundataaccess.sh`, `runarrivalrate.sh`, `runtenants.sh`, and `runbatchtime.sh`. They come with pre-configured setups and a set of workloads to evaluate the setups.
+3. `run` program takes no argument and simply sets up multi-tenant Spark cluster as per the configuration and runs the workload specified.
 
-4. The results are stored in three files, paths for which are specified in `/conf/config.sh`. They are:
+4. In order to repeat the experiments we carried out, please check the scripts `rundataaccess.sh`, `runarrivalrate.sh`, `runtenants.sh`, and `runbatchtime.sh`. They come with pre-configured setups and a set of workloads to evaluate the setups.
+
+5. The results are stored in three files, paths for which are specified in `/conf/config.sh`. They are:
   + `log`: Spark log
   + `metrics`: Metrics we collect over a workload including throughput, fairness index, average cache utilization, etc.
   + `runtimes`: csv file showing each executed query and its runtime.
