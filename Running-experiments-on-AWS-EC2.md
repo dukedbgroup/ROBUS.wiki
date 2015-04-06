@@ -37,7 +37,7 @@ AMI_IMAGE_64="ami-e252628a"
 
 ## Getting the data (Optional)
 
-You could use ROBUS on any data stored in HDFS provided you configure `conf/datasets.xml` and `conf/zipfranks*.xml` files appropriately. To use the data we used instead, please follow the following two steps.
+You could use ROBUS on any data stored in HDFS provided you configure `conf/datasets.xml` and `conf/zipfranks*.xml` files appropriately. To use the data we used instead, please follow the following three steps.
 
 1. Set up your AWS credentials in Hadoop configuration `$HADOOP_HOME/conf/core-site.xml`
 
