@@ -77,9 +77,14 @@ done
 cp $HIVE_HOME/conf/hive-site.xml /thoth/ROBUS/conf/
   ```
 
-3. `run` program takes no argument and simply sets up multi-tenant Spark cluster as per the configuration and runs the workload specified.
+3. Build ROBUS
+  ```
+cd /thoth/ROBUS; sbt/sbt assembly
+  ```
 
-4. In order to repeat the experiments we carried out, please check the scripts `rundataaccess.sh`, `runarrivalrate.sh`, `runtenants.sh`, and `runbatchtime.sh`. They come with pre-configured setups and a set of workloads to evaluate the setups.
+4. `run` program takes no argument and simply sets up multi-tenant Spark cluster as per the configuration and runs the workload specified.
+
+5. In order to repeat the experiments we carried out, please check the scripts `rundataaccess.sh`, `runarrivalrate.sh`, `runtenants.sh`, and `runbatchtime.sh`. They come with pre-configured setups and a set of workloads to evaluate the setups.
 
 5. The results are stored in three files, paths for which are specified in `/conf/config.sh`. They are:
   + `log`: Spark log
