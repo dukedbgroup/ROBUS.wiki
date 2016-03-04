@@ -64,6 +64,10 @@ for i in `seq 1 30`;
 do
    hadoop distcp s3://robusdata/d$i $FSDEFAULTNAME/cacheplanner/d$i
 done
+
+#Optional: If you don't need TPC-H data, comment it
+hadoop distcp s3://robusdata/lineitem $FSDEFAULTNAME/cacheplanner/
+hadoop distcp s3://robusdata/part $FSDEFAULTNAME/cacheplanner/
   ```
 
 3. Please change all file paths in file `/thoth/ROBUS/conf/dataset.xml` to point to your HDFS connection string.
@@ -79,7 +83,7 @@ cp $HIVE_HOME/conf/hive-site.xml /thoth/ROBUS/conf/
 
 3. Build ROBUS
   ```
-cd /thoth/ROBUS; sbt/sbt assembly
+cd /thoth/ROBUS; git pull; sbt/sbt assembly
   ```
 
 4. `run` program takes no argument and simply sets up multi-tenant Spark cluster as per the configuration and runs the workload specified.
