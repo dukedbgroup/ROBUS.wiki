@@ -7,7 +7,7 @@
 3. Update `${HADOOP_EC2_HOME}/local_ec2_settings.sh`. Among other configurations, make the following changes:
   ```bash
 FRAMEWORK_TYPE="ROBUS"
-AMI_IMAGE_64="ami-e252628a"
+AMI_IMAGE_64="ami-e252628a" # for TPC-H support, use image "ami-992e9df2"
   ```
 
 4. Launch a cluster with 1 master and N slaves using `${HADOOP_EC2_HOME}/hadoop-ec2 launch-cluster test-hadoop-cluster N`
